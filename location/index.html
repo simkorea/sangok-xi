@@ -31,7 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<link rel="preload" as="image" href="images/hero.webp" fetchpriority="high">
+<link rel="preload" as="image" href="images/main1.webp" media="(min-width:641px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/main1-sq.webp" media="(max-width:640px)" fetchpriority="high">
 <style>
 /* ===== 산곡역자이힐스테이트&하늘채 — design-direction.md (자이 네이비·하늘 블루·석재 베이지) ===== */
 :root{
@@ -110,20 +111,39 @@ figure{margin:0}
 .pgnav a:hover{color:var(--navy)}
 
 /* 1. 첫 화면 */
-.hero{position:relative;min-height:calc(100svh - var(--nav));display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#5d7fae}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 60%}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,30,48,0) 15%,rgba(0,30,48,.55) 45%,rgba(0,30,48,.94) 100%)}
-.hero .wrap{text-shadow:0 1px 12px rgba(0,20,34,.45)}
-.hero .wrap{position:relative;width:100%;padding-bottom:clamp(36px,6vw,72px)}
-.hero .eng{color:#fff;opacity:.9}
+.hero{position:relative;height:calc(100svh - var(--nav));min-height:560px;max-height:1080px;overflow:hidden;background:#cfdcef}
+.slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity 1s var(--ease),visibility 0s 1s}
+.slide.on{opacity:1;visibility:visible;transition:opacity 1s var(--ease)}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.slide.on img{animation:kb 7s var(--ease) both}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1)}}
+.cap1{position:absolute;left:0;right:0;top:24%;text-align:center;color:var(--navy);padding:0 var(--gut)}
+.cap1 .tag{font-size:clamp(17px,1.9vw,26px);font-weight:500;letter-spacing:-.02em;color:#2A3B4C}
+.cap1 .tag b{color:#1BA3D9;font-weight:600}
 h1{font-weight:800;letter-spacing:-.04em;line-height:1.15}
-.h1-site{display:block;font-size:clamp(30px,5.2vw,64px)}
-.h1-copy{display:block;margin-top:14px;font-size:clamp(17px,2vw,24px);font-weight:500;letter-spacing:-.02em;opacity:.95}
-.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(22px,4vw,56px);margin-top:clamp(28px,4vw,44px);padding-top:24px;border-top:1px solid rgba(255,255,255,.35)}
-.stat b{display:block;font-family:var(--num);font-size:clamp(30px,4vw,48px);font-weight:600;line-height:1;letter-spacing:-.02em}
-.stat b small{font-size:.42em;font-weight:500;margin-left:3px;font-family:var(--sans)}
-.stat span{display:block;margin-top:8px;font-size:14px;opacity:.85}
-.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.cap1 h1{margin-top:10px;font-size:clamp(30px,3.9vw,58px)}
+.thumbs{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;z-index:3}
+.thumb{width:88px;height:50px;padding:0;border:2px solid rgba(255,255,255,.55);background:#000 center/cover no-repeat;cursor:pointer;opacity:.7;transition:opacity .2s,border-color .2s,transform .15s}
+.thumb:hover{opacity:1}
+.thumb:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.thumb:active{transform:translateY(1px)}
+.thumb[aria-current="true"]{opacity:1;border-color:#fff}
+.thumb:disabled{opacity:.3;cursor:not-allowed}
+.play{width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,30,48,.72);color:#fff;font:inherit;font-size:13px;cursor:pointer;transition:background-color .2s,transform .15s}
+.play:hover{background:var(--navy)}
+.play:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.play:active{transform:translateY(1px)}
+.play:disabled{opacity:.5;cursor:not-allowed}
+.hero-bar{border-bottom:1px solid var(--line);background:#fff}
+.hero-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:clamp(22px,4vw,56px);margin:0}
+.stat{color:var(--navy)}
+.stat b{display:block;font-family:var(--num);font-size:clamp(28px,3.2vw,42px);font-weight:600;line-height:1;letter-spacing:-.02em}
+.stat b small{font-size:max(12px,.42em);font-weight:500;margin-left:3px;font-family:var(--sans)}
+.stat span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
 
 /* 시그니처: 7호선 산곡역 노선 띠 */
 .line-sec{background:var(--navy);color:#fff;padding:clamp(44px,6vw,72px) 0}
@@ -306,12 +326,12 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.78);padding:56px 0 calc(
   .two{grid-template-columns:minmax(0,1fr)}
   .ov th{width:30%}
   .ov th,.ov td{padding:13px 12px;font-size:15px}
-  .hero{min-height:0;display:block;background:var(--navy)}
-  .hero>img{position:static;height:auto;aspect-ratio:1100/618}
-  .hero::before{display:none}
-  .hero .wrap{padding-top:28px;text-shadow:none}
-  .hero .btn:not(.line){background:var(--sky-d)}
-  .hero .btn:not(.line):hover{background:#fff;color:var(--navy)}
+  .hero{height:auto;min-height:0;aspect-ratio:1/1;max-height:none}
+  .slide:not(:first-child),.thumbs{display:none}
+  .slide img{object-position:50% 100%}
+  .cap1{top:9%}
+  .hero-cta{width:100%}
+  .hero-cta{flex-direction:column}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -334,6 +354,7 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.78);padding:56px 0 calc(
 </style>
 </head>
 <body>
+<div hidden aria-hidden="true"><button id="heroPlay" hidden></button></div>
 
 <header class="nav">
   <div class="wrap nav-in">
@@ -509,6 +530,25 @@ footer{background:var(--navy-d);color:rgba(255,255,255,.78);padding:56px 0 calc(
       el.innerHTML = Math.round(target * (1 - Math.pow(1-p, 3))).toLocaleString('ko-KR') + unit; if (p < 1) requestAnimationFrame(step); }
     setTimeout(function(){ requestAnimationFrame(step); }, 350);
   });
+
+  /* ── 첫 화면 장면 넘김(공식 홈페이지처럼 5장면). 모바일·움직임 줄이기는 첫 장면만 ── */
+  (function(){
+    var slides = $$('.slide'), thumbs = $$('.thumb'), play = $('#heroPlay'), i = 0, timer = null;
+    if (!slides.length || !play) return;
+    function show(n){
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function(s,k){ s.classList.toggle('on', k === i); });
+      thumbs.forEach(function(t,k){ if (k === i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current'); });
+    }
+    function canRun(){ return !reduce && window.innerWidth > 640; }
+    function stop(){ if (timer) clearInterval(timer); timer = null; }
+    function start(){ stop(); if (canRun()) timer = setInterval(function(){ show(i+1); }, 5000); play.textContent = '❚❚'; play.setAttribute('aria-label','자동 넘김 멈춤'); }
+    thumbs.forEach(function(t,k){ t.addEventListener('click', function(){ show(k); if (timer) start(); }); });
+    play.addEventListener('click', function(){
+      if (timer){ stop(); play.textContent = '▶'; play.setAttribute('aria-label','자동 넘김 시작'); } else start();
+    });
+    start();
+  })();
 
   /* ── 평면 타입 탭 ── */
   var tabs = $$('.tab');
