@@ -1,0 +1,5 @@
+_work/
+_check/
+node_modules/
+.env*
+.vercel/
